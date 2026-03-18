@@ -1,0 +1,34 @@
+<div class="auction-container" style="padding: 20px; direction: rtl; font-family: sans-serif;">
+  <h2 style="color: #2c3e50;">מכירות פומביות פעילות</h2>
+  
+  <div class="auction-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+    
+    <div *ngFor="let auction of auctions" class="auction-card" 
+         [style.border]="auction.isClosed ? '2px solid #ccc' : '2px solid #3498db'"
+         style="padding: 15px; border-radius: 8px; background: #f9f9f9; box-shadow: 2px 2px 5px rgba(0,0,0,0.1);">
+      
+      <h3 style="margin-top: 0;">{{ auction.title }}</h3>
+      <p>מחיר נוכחי: <strong style="font-size: 1.2em; color: #e74c3c;">{{ auction.currentHighPrice }} ₪</strong></p>
+      
+      <p [style.color]="auction.isClosed ? 'red' : 'green'">
+        סטטוס: {{ auction.isClosed ? 'המכירה נסגרה' : 'מכירה פעילה' }}
+      </p>
+      
+      <p style="font-size: 0.9em; color: #666;">
+        מסתיים ב: {{ auction.endTime | date:'dd/MM/yyyy HH:mm' }}
+      </p>
+
+      <hr *ngIf="!auction.isClosed">
+
+      <div *ngIf="!auction.isClosed" style="display: flex; flex-direction: column; gap: 8px;">
+        <input type="text" [(ngModel)]="bidderName" placeholder="השם שלך" style="padding: 5px;">
+        <input type="number" [(ngModel)]="bidAmounts[auction.id]" placeholder="סכום הצעה" style="padding: 5px;">
+        <button (click)="submitBid(auction.id)" 
+                style="background: #3498db; color: white; border: none; padding: 8px; border-radius: 4px; cursor: pointer;">
+          שלח הצעה!
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
