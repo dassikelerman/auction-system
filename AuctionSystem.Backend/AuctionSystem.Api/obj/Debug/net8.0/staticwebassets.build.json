@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "5KnS2LjxeN94c9GcFRHP/lnwzLNiGnU5+gk8JBCljHI=",
+  "Source": "AuctionSystem.Api",
+  "BasePath": "_content/AuctionSystem.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
