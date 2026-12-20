@@ -60,7 +60,7 @@ app.MapGet("/api/auctions", async (IAuctionService auctionService) =>
     return Results.Ok(auctions);
 });
 
-// קבלת מכירה ספציפית לפי ID (חשוב לדרישות המורה!)
+// קבלת מכירה ספציפית לפי ID
 app.MapGet("/api/auctions/{id}", async (int id, IAuctionService auctionService) =>
 {
     var auction = await auctionService.GetAuctionByIdAsync(id);
